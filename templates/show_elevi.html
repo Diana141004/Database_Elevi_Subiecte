@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Elevi </title>
+    <link href="style/css/style.css" rel="stylesheet" type="text/css" media="screen" />
+</head>
+<body>
+    <h1 align="center">Lista Tuturor Elevilor</h1>
+    <p align="center">
+        <a href="{{url_for('adauga_elev')}}"><b>Adaugă un elev nou</b></a> |
+        <a href="{{ url_for('home') }}"><b>Home</b></a>
+    </p>
+
+    <table align="center" border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nume</th>
+                <th>Prenume</th>
+                <th>Clasa</th>
+                <th>Email</th>
+                <th>Modifică</th>
+                <th>Șterge</th>
+            </tr>
+        </thead>
+        <tbody>
+              {% for elev in elevi %}
+                        <tr>
+                            <td>{{ elev.idelev }}</td>
+                            <td>{{ elev.nume }}</td>
+                            <td>{{ elev.prenume }}</td>
+                            <td>{{ elev.clasa }}</td>
+                            <td>{{ elev.email }}</td>
+
+                            <td>
+                                <a href="#">Modifică</a>
+                            </td>
+                            <td>
+                                <a href="{{url_for('delete_element', id_element = elev.idelev, element_name = 'elevi')}}">Șterge</a>
+                            </td>
+                        </tr>
+              {%endfor%}
+        </tbody>
+    </table>
+</body>
+</html>

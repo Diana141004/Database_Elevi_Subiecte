@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Index Proiect</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="style/css/style.css" rel="stylesheet" type="text/css" media="screen" />
+</head>
+<body>
+
+    <div class="menu-container">
+        <h1>Panou de Control</h1>
+
+        <div class="button-group">
+            <a href="{{ url_for('show_elevi')}}" class="btn-main">Gestionare Elevi</a>
+            <a href="{{ url_for('show_subiecte')}}" class="btn-main">Gestionare Subiecte</a>
+            <a href="{{ url_for('show_rezultate')}}" class="btn-main">Catalog Rezultate</a>
+        </div>
+    </div>
+
+</body>
+</html>

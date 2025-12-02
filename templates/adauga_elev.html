@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head><title>Adaugă Elev</title></head>
+<body>
+    <h1>Adaugă un elev nou</h1>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <p>
+            {{ form.nume.label }}<br>
+            {{ form.nume(size=30) }}
+        </p>
+
+        <p>
+            {{ form.prenume.label }}<br>
+            {{ form.prenume(size=30) }}
+        </p>
+
+        <p>
+            {{ form.clasa.label }}<br>
+            {{ form.clasa(size = 30,placeholder="ex: 10D") }}
+        </p>
+
+        <p>
+            {{ form.email.label }}<br>
+            {{ form.email(size = 30 ,placeholder = "nume@exemplu.com") }}
+        </p>
+
+        <p>{{ form.submit() }}</p>
+    </form>
+</body>
+</html>

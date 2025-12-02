@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista Subiecte </title>
+</head>
+<body>
+    <h1 align="center">Lista Tuturor Subiectelor</h1>
+    <p align="center">
+        <a href=" {{ url_for('adauga_subiect') }} "><b>Adaugă un subiect nou</b></a> |
+        <a href="{{ url_for('home') }}"><b>Home</b></a>
+    </p>
+
+    <table align="center" border="1">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Materie</th>
+                <th>Profesor</th>
+                <th>Modifică</th>
+                <th>Șterge</th>
+            </tr>
+        </thead>
+        <tbody>
+              {% for subiect in subiecte %}
+                        <tr>
+                            <td>{{ subiect.idsubiect }}</td>
+                            <td>{{ subiect.materie }}</td>
+                            <td>{{ subiect.profesor }}</td>
+                            <td>
+                                <a href="#">Modifică</a>
+                            </td>
+                            <td>
+                                <a href="{{url_for('delete_element', id_element = subiect.idsubiect, element_name = 'subiecte')}}">Șterge</a>
+                            </td>
+                        </tr>
+              {%endfor%}
+        </tbody>
+    </table>
+</body>
+</html>

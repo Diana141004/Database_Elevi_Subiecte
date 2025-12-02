@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head><title>Adaugă Rezultat</title></head>
+<body>
+    <h1>Adaugă un rezultat nou</h1>
+
+    <form method="POST">
+        {{ form.hidden_tag() }}
+
+        <p>
+            {{ form.idelev.label }}<br>
+            {{ form.idelev() }}
+        </p>
+
+        <p>
+            {{ form.idsubiect.label }}<br>
+            {{ form.idsubiect() }}
+        </p>
+
+        <p>
+            {{ form.nota.label }}<br>
+            {{ form.nota(size=10) }}
+        </p>
+
+        <p>
+            {{ form.data_examen.label }}<br>
+            {{ form.data_examen(placeholder="YYYY-MM-DD") }}
+        </p>
+
+        <p>
+            {{ form.feedback_profesor.label }}<br>
+            {{ form.feedback_profesor(size=50) }}
+        </p>
+
+        <p>{{ form.submit() }}</p>
+    </form>
+</body>
+</html>
