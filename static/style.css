@@ -1,78 +1,75 @@
-/* table.css - Design Modern pentru Proiect Elevi */
 
-/* Containerul principal care centrează totul pe pagină */
 .menu-container {
     text-align: center;
-    margin-top: 50px; /* Le coborâm puțin să nu stea lipite de sus */
+    margin-top: 50px;
     background-color: white;
     padding: 40px;
     border-radius: 10px;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.1); /* O umbră frumoasă */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
     max-width: 800px;
     margin-left: auto;
     margin-right: auto;
 }
 
-/* Grupul de butoane */
 .button-group {
     display: flex;
-    justify-content: center; /* Le aliniază pe orizontală în centru */
-    gap: 20px; /* Spațiu între butoane */
-    flex-wrap: wrap; /* Dacă ecranul e mic, butoanele trec unul sub altul */
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
     margin-top: 30px;
 }
 
-/* Designul Butoanelor Mari */
+
 .btn-main {
     display: inline-block;
     padding: 20px 30px;
-    background-color: #3498db; /* Albastru */
+    background-color: #3498db;
     color: white;
     text-decoration: none;
-    font-size: 1.2em; /* Text mai mare */
+    font-size: 1.2em;
     font-weight: bold;
     border-radius: 8px;
-    transition: all 0.3s ease; /* Animație lină */
+    transition: all 0.3s ease;
     box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    min-width: 150px; /* Să aibă toate o lățime minimă */
+    min-width: 150px;
 }
 
-/* Efect când pui mouse-ul peste buton */
+
 .btn-main:hover {
-    background-color: #2980b9; /* Albastru mai închis */
-    transform: translateY(-5px); /* Se ridică puțin în sus */
+    background-color: #2980b9;
+    transform: translateY(-5px);
     box-shadow: 0 6px 12px rgba(0,0,0,0.2);
 }
 
-/* 1. Setări Generale */
+
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font modern */
-    background-color: #f4f7f6; /* Gri foarte deschis, odihnitor */
-    color: #333; /* Text gri închis, nu negru complet */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
     margin: 0;
     padding: 20px;
     line-height: 1.6;
 }
 
 a [align="center"]{
-	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Font modern */
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 h1, h2 {
-    color: #2c3e50; /* Albastru închis */
+    color: #2c3e50;
     text-align: center;
     margin-bottom: 30px;
     text-transform: uppercase;
     letter-spacing: 1px;
 }
 
-/* 2. Link-urile (Navigarea) */
+
 p[align="center"] a {
     text-decoration: none;
     color: #fff;
-    background-color: #3498db; /* Albastru deschis */
+    background-color: #3498db;
     padding: 10px 20px;
-    border-radius: 5px; /* Colțuri rotunjite */
+    border-radius: 5px;
     margin: 0 5px;
     font-weight: bold;
     transition: background-color 0.3s ease;
@@ -80,32 +77,32 @@ p[align="center"] a {
 }
 
 p[align="center"] a:hover {
-    background-color: #2980b9; /* Albastru mai închis la hover */
+    background-color: #2980b9;
     box-shadow: 0 4px 8px rgba(0,0,0,0.1);
 }
 
-/* Link-urile din tabel (Modifică/Șterge) */
+
 td a {
     text-decoration: none;
-    color: #e74c3c; /* Roșu pentru acțiuni */
+    color: #e74c3c;
     font-weight: bold;
     font-size: 0.9em;
 }
 
 td a:first-child {
-    color: #2980b9; /* Albastru pentru 'Modifică' */
+    color: #2980b9;
     margin-right: 10px;
 }
 
-/* 3. Tabelul */
+
 table {
     width: 80%;
-    margin: 20px auto; /* Centrat */
-    border-collapse: collapse; /* Elimină spațiile duble dintre celule */
+    margin: 20px auto;
+    border-collapse: collapse;
     background-color: #fff;
-    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1); /* Umbră fină */
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
     border-radius: 8px;
-    overflow: hidden; /* Ca să nu iasă colțurile rotunjite */
+    overflow: hidden;
 }
 
 th, td {
@@ -115,24 +112,24 @@ th, td {
 }
 
 th {
-    background-color: #2c3e50; /* Capul de tabel întunecat */
+    background-color: #2c3e50;
     color: #fff;
     text-transform: uppercase;
     font-size: 0.85em;
     letter-spacing: 0.05em;
 }
 
-/* Efect de zebră (rânduri alternative) */
+
 tr:nth-child(even) {
     background-color: #f8f9fa;
 }
 
-/* Efect la trecerea cu mouse-ul peste rând */
+
 tr:hover {
     background-color: #e8f4fc;
 }
 
-/* 4. Formularele */
+
 form {
     background-color: #fff;
     width: 50%;
@@ -142,7 +139,7 @@ form {
     box-shadow: 0 0 15px rgba(0,0,0,0.05);
 }
 
-/* Input-urile (căsuțele de text) */
+
 input[type="text"],input[type="email"], select {
     width: 100%;
     padding: 10px;
@@ -150,11 +147,11 @@ input[type="text"],input[type="email"], select {
     display: inline-block;
     border: 1px solid #ccc;
     border-radius: 4px;
-    box-sizing: border-box; /* Asigură că padding-ul nu strică lățimea */
+    box-sizing: border-box;
     font-size: 1em;
 }
 
-/* Butonul de Submit */
+
 input[type="submit"] {
     width: 100%;
     background-color: #27ae60; /* Verde */
@@ -173,10 +170,33 @@ input[type="submit"]:hover {
     background-color: #219150; /* Verde mai închis */
 }
 
-/* Etichetele din form (td align="right") */
+
 form td:first-child {
     font-weight: bold;
     color: #555;
     padding-right: 15px;
     width: 30%;
+}
+
+.footer-nav {
+    text-align: center;
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.btn-home {
+    display: inline-block;
+    background-color: #95a5a6;
+    color: white;
+    text-decoration: none;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-home:hover {
+    background-color: #7f8c8d;
+    transform: translateY(-2px);
 }

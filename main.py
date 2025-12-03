@@ -157,9 +157,9 @@ def modifica_elev(id_elev):
     )
 
     if edit_form.validate_on_submit():
-        elev.nume = edit_form.nume.data,
-        elev.prenume = edit_form.prenume.data,
-        elev.clasa = edit_form.clasa.data,
+        elev.nume = edit_form.nume.data
+        elev.prenume = edit_form.prenume.data
+        elev.clasa = edit_form.clasa.data
         elev.email = edit_form.email.data
         db.session.commit()
         return render_template('adauga_elev.html', modified = True)
@@ -174,8 +174,8 @@ def modifica_subiect(id_subiect):
     )
 
     if edit_form.validate_on_submit():
-        subiect.materie = edit_form.materie.data,
-        subiect.profesor = edit_form.profesor.data,
+        subiect.materie = edit_form.materie.data
+        subiect.profesor = edit_form.profesor.data
         db.session.commit()
         return render_template('adauga_subiect.html', modified = True)
     return render_template('adauga_subiect.html', modified = False, form = edit_form)
@@ -192,10 +192,10 @@ def modifica_rezultat(id_rezultat):
     edit_form.idsubiect.choices = [(s.idsubiect, f"{s.materie} - {s.profesor}") for s in subiecte]
 
     if edit_form.validate_on_submit():
-        rezultat.idelev = edit_form.idelev.data,
-        rezultat.idsubiect = edit_form.idsubiect.data,
-        rezultat.nota = edit_form.nota.data,
-        rezultat.feedback_profesor= edit_form.feedback_profesor.data,
+        rezultat.idelev = edit_form.idelev.data
+        rezultat.idsubiect = edit_form.idsubiect.data
+        rezultat.nota = edit_form.nota.data
+        rezultat.feedback_profesor= edit_form.feedback_profesor.data
         rezultat.data_examen = edit_form.data_examen.data
         db.session.commit()
         return render_template('adauga_rezultat.html', modified=True)
