@@ -1,6 +1,5 @@
 from flask import Flask, render_template, url_for, redirect
 from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy import text
 from forms import RezultateForm, EleviForm, SubiecteForm
 
 app = Flask(__name__)
@@ -113,7 +112,7 @@ def adauga_rezultat():
         db.session.add(rezultat_nou)
         db.session.commit()
         return redirect(url_for('show_rezultate'))
-    return render_template('adauga_rezultat.html', form = form)
+    return render_template('adauga_rezultat.html', form = form, modified = False)
 
 @app.route("/add_elev", methods = ['GET','POST'])
 def adauga_elev():
@@ -130,7 +129,7 @@ def adauga_elev():
         db.session.add(elev_nou)
         db.session.commit()
         return redirect(url_for('show_elevi'))
-    return render_template('adauga_elev.html', form = form)
+    return render_template('adauga_elev.html', form = form, modified = False)
 
 @app.route("/add_subiect", methods = ['GET','POST'])
 def adauga_subiect():
@@ -145,7 +144,62 @@ def adauga_subiect():
         db.session.add(subiect_nou)
         db.session.commit()
         return redirect(url_for('show_subiecte'))
-    return render_template('adauga_subiect.html', form = form)
+    return render_template('adauga_subiect.html', form = form, modified = False)
+
+@app.route("/change_elev/<int:id_elev>", methods = ['GET', 'POST'])
+def modifica_elev(id_elev):
+    elev =db.get_or_404(Elev, id_elev)
+    edit_form = EleviForm(
+        nume = elev.nume,
+        prenume = elev.prenume,
+        clasa = elev.clasa,
+        email = elev.email
+    )
+
+    if edit_form.validate_on_submit():
+        elev.nume = edit_form.nume.data,
+        elev.prenume = edit_form.prenume.data,
+        elev.clasa = edit_form.clasa.data,
+        elev.email = edit_form.email.data
+        db.session.commit()
+        return render_template('adauga_elev.html', modified = True)
+    return render_template('adauga_elev.html', modified = False, form = edit_form)
+
+@app.route("/change_subiect/<int:id_subiect>", methods = ['GET', 'POST'])
+def modifica_subiect(id_subiect):
+    subiect =db.get_or_404(Subiect, id_subiect)
+    edit_form = SubiecteForm(
+        materie = subiect.materie,
+        profesor = subiect.profesor,
+    )
+
+    if edit_form.validate_on_submit():
+        subiect.materie = edit_form.materie.data,
+        subiect.profesor = edit_form.profesor.data,
+        db.session.commit()
+        return render_template('adauga_subiect.html', modified = True)
+    return render_template('adauga_subiect.html', modified = False, form = edit_form)
+
+@app.route("/change_rezultat/<int:id_rezultat>", methods = ['GET', 'POST'])
+def modifica_rezultat(id_rezultat):
+    rezultat = db.get_or_404(Rezultat, id_rezultat)
+    elevi = Elev.query.all()
+    subiecte = Subiect.query.all()
+
+    edit_form = RezultateForm(obj=rezultat)
+
+    edit_form.idelev.choices = [(e.idelev, f"{e.nume} {e.prenume} (Clasa {e.clasa})") for e in elevi]
+    edit_form.idsubiect.choices = [(s.idsubiect, f"{s.materie} - {s.profesor}") for s in subiecte]
+
+    if edit_form.validate_on_submit():
+        rezultat.idelev = edit_form.idelev.data,
+        rezultat.idsubiect = edit_form.idsubiect.data,
+        rezultat.nota = edit_form.nota.data,
+        rezultat.feedback_profesor= edit_form.feedback_profesor.data,
+        rezultat.data_examen = edit_form.data_examen.data
+        db.session.commit()
+        return render_template('adauga_rezultat.html', modified=True)
+    return render_template('adauga_rezultat.html', modified=False, form=edit_form)
 
 
 if __name__ == '__main__':

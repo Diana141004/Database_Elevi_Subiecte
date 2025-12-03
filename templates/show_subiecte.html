@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Lista Subiecte </title>
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet" type="text/css">
 </head>
 <body>
     <h1 align="center">Lista Tuturor Subiectelor</h1>
@@ -28,7 +29,7 @@
                             <td>{{ subiect.materie }}</td>
                             <td>{{ subiect.profesor }}</td>
                             <td>
-                                <a href="#">Modifică</a>
+                                <a href="{{ url_for('modifica_subiect', id_subiect = subiect.idsubiect) }}">Modifică</a>
                             </td>
                             <td>
                                 <a href="{{url_for('delete_element', id_element = subiect.idsubiect, element_name = 'subiecte')}}">Șterge</a>

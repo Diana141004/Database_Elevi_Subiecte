@@ -1,7 +1,6 @@
 from flask_wtf import FlaskForm
-from wtforms import StringField, SubmitField, PasswordField, SelectField
-from wtforms.validators import DataRequired, Email
-from flask_ckeditor import CKEditorField
+from wtforms import StringField, SubmitField, PasswordField, SelectField, DecimalField
+from wtforms.validators import DataRequired, Email, NumberRange
 
 class EleviForm(FlaskForm):
     nume = StringField("Nume Elev", validators = [DataRequired(message = "Campul este obligatoriu!")])
@@ -19,7 +18,7 @@ class RezultateForm(FlaskForm):
     idelev = SelectField('Selectează Elevul', coerce=int, validators=[DataRequired()])
     idsubiect = SelectField('Selectează Subiectul', coerce=int, validators=[DataRequired()])
 
-    nota = StringField('Nota', validators=[DataRequired()])
+    nota = DecimalField('Nota', validators=[DataRequired(), NumberRange(min=1, max=10, message="Nota trebuie să fie un număr între 1 și 10!")])
     data_examen = StringField('Data Examen', validators=[DataRequired()])
     feedback_profesor = StringField('Feedback')
     submit = SubmitField('Adaugă Rezultat')

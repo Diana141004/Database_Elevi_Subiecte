@@ -1,8 +1,12 @@
 <!DOCTYPE html>
 <html>
-<head><title>Adaugă Elev</title></head>
+<head><title>Modifica Elev</title>
+<link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet" type="text/css">
+</head>
 <body>
-    <h1>Adaugă un elev nou</h1>
+
+{% if modified == False %}
+    <h1> Completeaza Datele Elevului</h1>
 
     <form method="POST">
         {{ form.hidden_tag() }}
@@ -25,9 +29,24 @@
         <p>
             {{ form.email.label }}<br>
             {{ form.email(size = 30 ,placeholder = "nume@exemplu.com") }}
+
+            {% if form.email.errors %}
+                {% for error in form.email.errors %}
+                    <br>
+                    <span style="color: red; font-size: 0.9em; font-weight: bold;">
+                        ⚠️ {{ error }}
+                    </span>
+                {% endfor %}
+        {% endif %}
         </p>
 
         <p>{{ form.submit() }}</p>
     </form>
+
+{% else %}
+    <h1>Datele au fost Modificate !</h1>
+    <a href="{{url_for('adauga_elev')}}"><b>Adaugă un elev nou</b></a>
+    <p> <a href="{{ url_for('home') }}"><b>Home</b></a> </p>
+{% endif %}
 </body>
 </html>

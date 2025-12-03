@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Lista Elevi </title>
-    <link href="style/css/style.css" rel="stylesheet" type="text/css" media="screen" />
+    <link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet" type="text/css">
 </head>
 <body>
     <h1 align="center">Lista Tuturor Elevilor</h1>
@@ -34,7 +34,7 @@
                             <td>{{ elev.email }}</td>
 
                             <td>
-                                <a href="#">Modifică</a>
+                                <a href="{{ url_for('modifica_elev', id_elev = elev.idelev) }}">Modifică</a>
                             </td>
                             <td>
                                 <a href="{{url_for('delete_element', id_element = elev.idelev, element_name = 'elevi')}}">Șterge</a>

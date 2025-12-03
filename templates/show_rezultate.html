@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Lista Rezultate </title>
-    <link href="style/css/style.css" rel="stylesheet" type="text/css" media="screen" />
+<link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet" type="text/css">
 </head>
 <body>
     <h1 align="center">Lista Tuturor Rezultatelor</h1>
@@ -36,7 +36,7 @@
                             <td>{{ rezultat.feedback_profesor }}</td>
 
                             <td>
-                                <a href="#">Modifică</a>
+                                <a href="{{ url_for('modifica_rezultat', id_rezultat = rezultat.idrezultat) }}">Modifică</a>
                             </td>
                             <td>
                                 <a href="{{url_for('delete_element', id_element = rezultat.idrezultat, element_name = 'rezultate')}}">Șterge</a>

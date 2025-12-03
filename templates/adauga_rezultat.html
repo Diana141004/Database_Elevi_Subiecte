@@ -1,8 +1,10 @@
 <!DOCTYPE html>
 <html>
-<head><title>Adaugă Rezultat</title></head>
+<head><title>Adaugă Rezultat</title>
+<link href="{{ url_for('static', filename='style.css') }}" rel="stylesheet" type="text/css">
 <body>
-    <h1>Adaugă un rezultat nou</h1>
+    {% if modified == False %}
+    <h1>Completeaza datele rezultatului</h1>
 
     <form method="POST">
         {{ form.hidden_tag() }}
@@ -34,5 +36,10 @@
 
         <p>{{ form.submit() }}</p>
     </form>
+{% else %}
+    <h1>Datele au fost modificate cu succes !</h1>
+    <a href=" {{ url_for('adauga_rezultat') }} "><b>Adaugă un rezultat nou</b></a> |
+    <p> <a href="{{ url_for('home') }}"><b>Home</b></a> </p>
+    {% endif %}
 </body>
 </html>
